@@ -20,47 +20,47 @@
   {
     "id": "vscode",
     "name": "VS Code",
-    "version": "1.149.0",
-    "archive": "code-stable-x64-1796167592.tar.gz",
-    "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/fd90a6deb021003d28f232fd2199a70348aa3d28/code-stable-x64-1796167592.tar.gz",
-    "sha256": "f1ded37104f5e121d475256593bf47de8863ad404237e8c7110d8edf54e19d46",
+    "version": "1.150.0",
+    "archive": "code-stable-x64-1796795888.tar.gz",
+    "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/code-stable-x64-1796795888.tar.gz",
+    "sha256": "eec9b2fef7f202ea964c29f4ad27a0925f5980e4b9932207a6555cd875661105",
     "binary": "VSCode-linux-x64/code"
   },
   {
     "id": "cursor",
     "name": "Cursor",
-    "version": "3.32.25",
-    "archive": "cursor_3.32.25_amd64.deb",
-    "url": "https://downloads.cursor.com/production/d3b7354f6e7809088c6623719f50cfbdf33a048f/linux/x64/deb/amd64/deb/cursor_3.32.25_amd64.deb",
-    "sha256": "17a136025eb9455475e2f45d7476d2494a20dc0988367fb4d731606bc2b4a150",
+    "version": "3.33.38",
+    "archive": "cursor_3.33.38_amd64.deb",
+    "url": "https://downloads.cursor.com/production/a8bfc87b85413db79ee7568771c0de26b85f5150/linux/x64/deb/amd64/deb/cursor_3.33.38_amd64.deb",
+    "sha256": "e033b435e9b7e89fb72bada31112166d2c7236bab5ff000c42ff006b7b828b23",
     "binary": "usr/share/cursor/cursor"
   },
   {
     "id": "zed",
     "name": "Zed",
-    "version": "v1.31.0",
+    "version": "v1.32.0",
     "archive": "zed-linux-x86_64.tar.gz",
-    "url": "https://github.com/zed-industries/zed/releases/download/v1.31.0/zed-linux-x86_64.tar.gz",
-    "sha256": "24c3e7d00b06271e9f20d71f4b9bff9809e6a02d84f4dc28c32f9aa89c322bb7",
+    "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/zed-linux-x86_64.tar.gz",
+    "sha256": "ce164b3f1f92cc947379c6c1dad359d0d7ac05fe1439a5ef387f4ddbc2a8221c",
     "binary": "zed.app/libexec/zed-editor"
   },
   {
     "id": "eclipse",
     "name": "Eclipse SDK",
-    "version": "4.41",
-    "archive": "eclipse-SDK-4.41-linux-gtk-x86_64.tar.gz",
-    "url": "https://archive.eclipse.org/eclipse/downloads/drops4/R-4.41-202608281142/eclipse-SDK-4.41-linux-gtk-x86_64.tar.gz",
-    "sha256": "5bb6ca23e7f95486fcaf4c1f01d66a242d9a3a7d64cd3d572fd65e03769b2c7c",
+    "version": "4.42",
+    "archive": "eclipse-SDK-4.42-linux-gtk-x86_64.tar.gz",
+    "url": "https://archive.eclipse.org/eclipse/downloads/drops4/R-4.42-202611252300/eclipse-SDK-4.42-linux-gtk-x86_64.tar.gz",
+    "sha256": "e229871d8f7a2506e9f952775557b253b6498df07e836da2d78269dc70c1c031",
     "binary": "eclipse/eclipse"
   },
   {
     "id": "idea",
     "name": "IntelliJ IDEA CE",
-    "version": "2026.3.0.1",
-    "archive": "idea-2026.3.0.1.tar.gz",
-    "url": "https://download.jetbrains.com/idea/idea-2026.3.0.1.tar.gz",
-    "sha256": "def869cc0109273f5a144ac669c739029e9bd5178d137213b8d15298c0055858",
-    "binary": "idea-IU-263.7307.353/bin/idea.sh"
+    "version": "2026.3.1",
+    "archive": "idea-2026.3.1.tar.gz",
+    "url": "https://download.jetbrains.com/idea/idea-2026.3.1.tar.gz",
+    "sha256": "4c7d26bd9241e188f6a419c22d22ce08510fd0a769489573626987bed15ea4f5",
+    "binary": "idea-IU-263.8311.190/bin/idea.sh"
   },
   {
     "id": "atom",
@@ -92,10 +92,10 @@
   {
     "id": "basic-electron",
     "name": "Basic Electron",
-    "version": "Electron 45.6.1",
-    "archive": "electron-v45.6.1-linux-x64.zip",
-    "url": "https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-linux-x64.zip",
-    "sha256": "c0970f342bf3d1483195437015f1bb0d319478f6c3d210d538ed21e4222f6a3c",
+    "version": "Electron 45.7.0",
+    "archive": "electron-v45.7.0-linux-x64.zip",
+    "url": "https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-linux-x64.zip",
+    "sha256": "12d485d751fd7b301898d7186704f8826e639d9d246be12edc7f3bb0090e768d",
     "binary": "electron",
     "app": "basic-electron"
   },

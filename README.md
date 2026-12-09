@@ -24,11 +24,11 @@ raw JSON for each editor. An incomplete or invalid matrix is not published.
   build published as `lvce-memory-optimized-<version>_amd64.deb`. It runs the
   shared process inside the main process and several workers inside the
   renderer worker. Both use the same launch arguments; update them together.
-- Cursor is pinned to 3.32.25. Each trial initializes a fresh profile, seeds the
+- Cursor is pinned to 3.33.38. Each trial initializes a fresh profile, seeds the
   pinned version's welcome-state keys in its SQLite storage, then opens the
   benchmark fixture. The trial starts settling only after a visible Cursor
   window title contains the fixture name.
-- VS Code is pinned to 1.149.0. Each trial sets `editor.cursorBlinking` to
+- VS Code is pinned to 1.150.0. Each trial sets `editor.cursorBlinking` to
   `solid` in its isolated user profile before launch and waits for a visible
   window title containing the benchmark fixture before settling.
 - Startup and settling happen before the idle interval. No keyboard, mouse, or
