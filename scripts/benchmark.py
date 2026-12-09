@@ -27,6 +27,10 @@ CURSOR_WELCOME_VALUES = {
 VSCODE_SETTINGS = {"editor.cursorBlinking": "solid"}
 
 
+# The regular LVCE build and its experimental --memory-optimized variant share a launch adapter.
+LVCE_IDS = {"lvce", "lvce-memory-optimized"}
+
+
 def load_editor(editor_id):
     editors = json.loads(LOCK.read_text())
     try:
@@ -41,10 +45,10 @@ def command_for(editor, home):
         return [editor["binary"]]
     if not binary.exists():
         raise FileNotFoundError(f"install first: {binary}")
-    common = ["--disable-gpu"] if editor["id"] in {"lvce", "vscode", "cursor", "basic-electron", "theia", "atom"} else []
-    if editor["id"] in {"lvce", "vscode", "cursor", "theia", "atom", "basic-electron"}:
+    common = ["--disable-gpu"] if editor["id"] in {*LVCE_IDS, "vscode", "cursor", "basic-electron", "theia", "atom"} else []
+    if editor["id"] in {*LVCE_IDS, "vscode", "cursor", "theia", "atom", "basic-electron"}:
         common += ["--no-sandbox"]
-    if editor["id"] in {"lvce", "vscode", "cursor"}:
+    if editor["id"] in {*LVCE_IDS, "vscode", "cursor"}:
         common += ["--user-data-dir", str(home / "profile")]
     if editor["id"] == "vscode":
         common += ["--disable-extensions", "--skip-welcome", "--skip-release-notes"]

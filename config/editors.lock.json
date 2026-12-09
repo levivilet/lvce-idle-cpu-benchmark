@@ -2,10 +2,19 @@
   {
     "id": "lvce",
     "name": "LVCE Editor",
-    "version": "v0.128.9",
-    "archive": "lvce-v0.128.9_amd64.deb",
-    "url": "https://github.com/lvce-editor/lvce-editor/releases/download/v0.128.9/lvce-v0.128.9_amd64.deb",
-    "sha256": "8ee852884e1c834fa60f46ad6a42cddc2479b843d6e8f3ba2bf356d5de9f8269",
+    "version": "v0.129.8",
+    "archive": "lvce-v0.129.8_amd64.deb",
+    "url": "https://github.com/lvce-editor/lvce-editor/releases/download/v0.129.8/lvce-v0.129.8_amd64.deb",
+    "sha256": "0e68a48d38cb265636d1ff4ae0abb10f8de10cd724721e8f0dd43bd0572407bc",
+    "binary": "usr/lib/lvce/lvce"
+  },
+  {
+    "id": "lvce-memory-optimized",
+    "name": "LVCE Editor (memory optimized)",
+    "version": "v0.129.8",
+    "archive": "lvce-memory-optimized-v0.129.8_amd64.deb",
+    "url": "https://github.com/lvce-editor/lvce-editor/releases/download/v0.129.8/lvce-memory-optimized-v0.129.8_amd64.deb",
+    "sha256": "e76aeee7ccbc3c026404faa37e7d19886fc3f902e6c1a19ac37d6bb020308026",
     "binary": "usr/lib/lvce/lvce"
   },
   {

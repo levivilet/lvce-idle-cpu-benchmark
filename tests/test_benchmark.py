@@ -10,6 +10,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import benchmark
 
 
+class LvceBenchmarkTests(unittest.TestCase):
+    def test_memory_optimized_lvce_uses_the_regular_lvce_launch_adapter(self):
+        regular = benchmark.load_editor("lvce")
+        optimized = benchmark.load_editor("lvce-memory-optimized")
+        self.assertEqual(optimized["binary"], regular["binary"])
+        self.assertEqual(optimized["version"], regular["version"])
+        self.assertTrue(optimized["archive"].startswith("lvce-memory-optimized-"))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            commands = {}
+            for editor in [regular, optimized]:
+                binary = root / ".tmp/apps" / editor["id"] / editor["binary"]
+                binary.parent.mkdir(parents=True)
+                binary.touch()
+                with mock.patch.object(benchmark, "ROOT", root):
+                    commands[editor["id"]] = benchmark.command_for(editor, root / editor["id"] / "home")
+        self.assertEqual(commands["lvce"][1:3], ["--disable-gpu", "--no-sandbox"])
+        self.assertEqual(commands["lvce-memory-optimized"][1:4], ["--disable-gpu", "--no-sandbox", "--user-data-dir"])
+        self.assertIn(str(root / "lvce-memory-optimized/home/profile"), commands["lvce-memory-optimized"])
+
+
 class CursorBenchmarkTests(unittest.TestCase):
     def setUp(self):
         self.editor = benchmark.load_editor("cursor")

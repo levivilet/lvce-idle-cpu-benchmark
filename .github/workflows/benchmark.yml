@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        editor: [lvce, vscode, cursor, zed, geany, eclipse, idea, atom, lapce, theia, basic-electron]
+        editor: [lvce, lvce-memory-optimized, vscode, cursor, zed, geany, eclipse, idea, atom, lapce, theia, basic-electron]
     steps:
       - uses: actions/checkout@v5
       - name: Install desktop dependencies
