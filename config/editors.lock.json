@@ -2,19 +2,19 @@
   {
     "id": "lvce",
     "name": "LVCE Editor",
-    "version": "v0.129.13",
-    "archive": "lvce-v0.129.13_amd64.deb",
-    "url": "https://github.com/lvce-editor/lvce-editor/releases/download/v0.129.13/lvce-v0.129.13_amd64.deb",
-    "sha256": "0318d20e1ebebf40db818c8a2f1c8f09be232dd14086baf4b196cf6c417a88b6",
+    "version": "v0.129.14",
+    "archive": "lvce-v0.129.14_amd64.deb",
+    "url": "https://github.com/lvce-editor/lvce-editor/releases/download/v0.129.14/lvce-v0.129.14_amd64.deb",
+    "sha256": "52ea5528ab81160b18d6d6a02629e31afd31c8189cf795f53b7fa641e0881d7f",
     "binary": "usr/lib/lvce/lvce"
   },
   {
     "id": "lvce-memory-optimized",
     "name": "LVCE Editor (memory optimized)",
-    "version": "v0.129.13",
-    "archive": "lvce-memory-optimized-v0.129.13_amd64.deb",
-    "url": "https://github.com/lvce-editor/lvce-editor/releases/download/v0.129.13/lvce-memory-optimized-v0.129.13_amd64.deb",
-    "sha256": "f075bce5b5051808c99084afc75fbc8143d77d129a328d2672e3119c4a8e378c",
+    "version": "v0.129.14",
+    "archive": "lvce-memory-optimized-v0.129.14_amd64.deb",
+    "url": "https://github.com/lvce-editor/lvce-editor/releases/download/v0.129.14/lvce-memory-optimized-v0.129.14_amd64.deb",
+    "sha256": "d03c269d2df76382b1bda6640990967c5b54ae502a2ff95f12c132aaecbf4a5a",
     "binary": "usr/lib/lvce/lvce"
   },
   {
