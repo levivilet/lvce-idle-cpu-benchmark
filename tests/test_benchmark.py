@@ -172,5 +172,60 @@ class CursorBenchmarkTests(unittest.TestCase):
         self.assertNotIn("ydotool", command)
 
 
+
+class RscodeBenchmarkTests(unittest.TestCase):
+    def setUp(self):
+        self.editor = benchmark.load_editor("rscode")
+
+    def test_rscode_command_launches_native_binary_with_isolated_profile(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            binary = root / ".tmp/apps/rscode" / self.editor["binary"]
+            binary.parent.mkdir(parents=True)
+            binary.touch()
+            with mock.patch.object(benchmark, "ROOT", root):
+                command = benchmark.command_for(self.editor, root / "home")
+        self.assertEqual(command[0], str(binary))
+        self.assertEqual(Path(command[0]).name, "rscode")
+        self.assertEqual(command[command.index("--user-data-dir") + 1], str(root / "home/profile"))
+        self.assertEqual(command[command.index("--extensions-dir") + 1], str(root / "home/extensions"))
+        self.assertIn("--disable-extensions", command)
+        self.assertNotIn("--no-sandbox", command)
+        self.assertNotIn("--disable-gpu", command)
+
+    def test_rscode_trial_uses_vscode_settings_and_fixture_window(self):
+        process = mock.Mock(pid=123, returncode=None)
+        process.poll.return_value = None
+        measurement = {"valid": True, "cpuUsec": 0}
+
+        def launch(command, **_kwargs):
+            settings = Path(command[command.index("--user-data-dir") + 1]) / "User/settings.json"
+            self.assertEqual(benchmark.json.loads(settings.read_text()), benchmark.VSCODE_SETTINGS)
+            return process
+
+        with mock.patch.object(benchmark.subprocess, "Popen", side_effect=launch), \
+                mock.patch.object(benchmark, "command_for", side_effect=lambda _editor, home: [
+                    "rscode", "--user-data-dir", str(home / "profile")
+                ]), \
+                mock.patch.object(benchmark, "wait_for_vscode_workbench") as wait, \
+                mock.patch.object(benchmark, "cgroup_measurement", return_value=None), \
+                mock.patch.object(benchmark, "process_measurement", return_value=measurement), \
+                mock.patch.object(benchmark, "terminate_process_group"):
+            result = benchmark.trial(self.editor, settle_seconds=0, sample_seconds=1)
+
+        self.assertTrue(result["valid"])
+        self.assertEqual(wait.call_count, 2)
+        self.assertEqual(wait.call_args.kwargs["name"], "RSCode")
+
+    def test_rscode_wait_names_the_editor_on_timeout(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Path(temporary) / "idle-cpu.txt"
+            with mock.patch.object(benchmark.time, "monotonic", side_effect=[0, 1]), \
+                    mock.patch.object(benchmark.subprocess, "run", return_value=mock.Mock(
+                        returncode=1, stdout="", stderr="")):
+                with self.assertRaisesRegex(RuntimeError, "RSCode did not show the benchmark fixture"):
+                    benchmark.wait_for_vscode_workbench(fixture, timeout=0.5, name="RSCode")
+
+
 if __name__ == "__main__":
     unittest.main()

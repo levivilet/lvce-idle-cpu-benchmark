@@ -51,6 +51,12 @@ def _stat(path: Path) -> tuple[int, int]:
     return int(fields[1]), int(fields[11]) + int(fields[12])
 
 
+# A short-lived descendant can exit between listing /proc and reading its stat
+# file: Linux then reports ENOENT, or ESRCH (ProcessLookupError) when the
+# directory still exists but the task is gone.
+_VANISHED = (FileNotFoundError, ProcessLookupError, PermissionError, ValueError)
+
+
 def process_tree(root_pid: int, proc_root: str | Path = "/proc") -> dict[int, int]:
     root = Path(proc_root)
     parents: dict[int, int] = {}
@@ -59,7 +65,7 @@ def process_tree(root_pid: int, proc_root: str | Path = "/proc") -> dict[int, in
             continue
         try:
             parent, _ = _stat(entry / "stat")
-        except (FileNotFoundError, PermissionError, ValueError):
+        except _VANISHED:
             continue
         parents[int(entry.name)] = parent
     result = {root_pid}
@@ -74,7 +80,7 @@ def process_tree(root_pid: int, proc_root: str | Path = "/proc") -> dict[int, in
     for pid in result:
         try:
             counters[pid] = _stat(root / str(pid) / "stat")[1]
-        except (FileNotFoundError, PermissionError, ValueError):
+        except _VANISHED:
             if pid == root_pid:
                 raise ValueError("root process disappeared")
     return counters
