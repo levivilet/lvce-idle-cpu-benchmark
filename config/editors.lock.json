@@ -45,6 +45,15 @@
     "binary": "zed.app/libexec/zed-editor"
   },
   {
+    "id": "rscode",
+    "name": "RSCode",
+    "version": "v1.151.0.1",
+    "archive": "RSCode-1.151.0.1-linux-x64.tar.gz",
+    "url": "https://github.com/rokartur/rscode/releases/download/v1.151.0.1/RSCode-1.151.0.1-linux-x64.tar.gz",
+    "sha256": "51816fb5f8cc8b15423c462642da5917b57267953b07cfcfbcfeb9b4adaf6af1",
+    "binary": "RSCode-linux-x64/rscode"
+  },
+  {
     "id": "eclipse",
     "name": "Eclipse SDK",
     "version": "4.42",

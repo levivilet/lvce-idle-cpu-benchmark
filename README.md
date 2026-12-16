@@ -31,6 +31,15 @@ raw JSON for each editor. An incomplete or invalid matrix is not published.
 - VS Code is pinned to 1.150.0. Each trial sets `editor.cursorBlinking` to
   `solid` in its isolated user profile before launch and waits for a visible
   window title containing the benchmark fixture before settling.
+- [RSCode](https://github.com/rokartur/rscode), a native Rust/GPUI port of VS Code,
+  is pinned to 1.151.0.1. The benchmark launches the release's native `rscode`
+  binary directly with VS Code's isolated profile, extension-directory and
+  `--disable-extensions` arguments. Like VS Code, each trial sets
+  `editor.cursorBlinking` to `solid` and waits for a visible window title
+  containing the benchmark fixture. Its extension host runs on the bundled Bun
+  runtime as a child process and is included in the descendant CPU time. RSCode
+  aborts at startup without one of its fallback UI fonts, so CI installs
+  `fonts-dejavu-core`.
 - Startup and settling happen before the idle interval. No keyboard, mouse, or
   file workload is sent during the interval.
 - CPU time includes the editor's descendants. When a delegated cgroup is
@@ -56,7 +65,8 @@ as such in every result.
 sudo apt-get update
 sudo apt-get install -y python3 curl xz-utils xvfb xauth openbox \
   libgtk-3-0 libnss3 libgbm1 libxss1 libxtst6 libxkbcommon-x11-0 \
-  mesa-utils mesa-vulkan-drivers libvulkan1 libasound2t64 openjdk-21-jre
+  mesa-utils mesa-vulkan-drivers libvulkan1 libasound2t64 openjdk-21-jre \
+  fonts-dejavu-core
 python3 scripts/install.py
 bash scripts/run.sh --editor lvce --repeats 3
 python3 -m unittest discover -s tests

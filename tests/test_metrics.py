@@ -39,6 +39,49 @@ class MetricsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             counter_delta(CpuStat(10, 8, 2), CpuStat(11, 10, 3))
 
+    def test_descendant_exiting_during_stat_read_is_skipped(self):
+        import metrics
+        original = metrics._stat
+        root_pid, child_pid = os.getpid(), 999_999_999
+
+        def stat(path):
+            if path.parent.name == str(child_pid):
+                raise ProcessLookupError(3, "No such process")
+            return original(path)
+
+        with tempfile.TemporaryDirectory() as directory:
+            proc = Path(directory)
+            for pid, parent in [(root_pid, 1), (child_pid, root_pid)]:
+                (proc / str(pid)).mkdir()
+                (proc / str(pid) / "stat").write_text(f"{pid} (x) S {parent} " + "0 " * 9 + "7 5 " + "0 " * 10)
+            metrics._stat = stat
+            try:
+                self.assertEqual(metrics.process_tree(root_pid, proc), {root_pid: 12})
+            finally:
+                metrics._stat = original
+
+    def test_root_exiting_during_stat_read_is_reported(self):
+        import metrics
+        original = metrics._stat
+        with tempfile.TemporaryDirectory() as directory:
+            proc = Path(directory)
+            (proc / "42").mkdir()
+            (proc / "42" / "stat").write_text("42 (x) S 1 " + "0 " * 9 + "7 5 " + "0 " * 10)
+            calls = []
+
+            def stat(path):
+                calls.append(path)
+                if len(calls) > 1:
+                    raise ProcessLookupError(3, "No such process")
+                return original(path)
+
+            metrics._stat = stat
+            try:
+                with self.assertRaisesRegex(ValueError, "root process disappeared"):
+                    metrics.process_tree(42, proc)
+            finally:
+                metrics._stat = original
+
     def test_controlled_busy_process_has_nonzero_descendant_cpu(self):
         process = subprocess.Popen([sys.executable, "-c", "while True: pass"])
         try:

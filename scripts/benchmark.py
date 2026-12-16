@@ -25,6 +25,8 @@ CURSOR_WELCOME_VALUES = {
     ),
 }
 VSCODE_SETTINGS = {"editor.cursorBlinking": "solid"}
+# Editors that read VS Code user settings and title their window with the open file.
+VSCODE_PROFILE_IDS = {"vscode", "rscode"}
 
 
 # The regular LVCE build and its experimental --memory-optimized variant share a launch adapter.
@@ -58,6 +60,10 @@ def command_for(editor, home):
         common += ["--ozone-platform=x11", str(ROOT / editor["app"])]
     if editor["id"] == "zed":
         common += ["--user-data-dir", str(home / "profile")]
+    if editor["id"] == "rscode":
+        # Native VS Code port: VS Code profile, extension-directory and welcome arguments.
+        common += ["--user-data-dir", str(home / "profile"), "--extensions-dir", str(home / "extensions"),
+                   "--disable-extensions", "--skip-welcome", "--skip-release-notes", "--new-window"]
     if editor["id"] == "eclipse":
         common += ["-nosplash", "-data", str(home / "workspace"), "-application", "org.eclipse.ui.ide.workbench"]
     if editor["id"] == "idea":
@@ -160,8 +166,8 @@ def wait_for_cursor_workbench(fixture, timeout=30):
     raise RuntimeError(f"Cursor did not show the benchmark fixture {fixture.name}")
 
 
-def wait_for_vscode_workbench(fixture, timeout=30):
-    """Require a visible VS Code window whose title names the opened fixture."""
+def wait_for_vscode_workbench(fixture, timeout=30, name="VS Code"):
+    """Require a visible VS Code (or VS Code port) window whose title names the opened fixture."""
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         windows = subprocess.run(
@@ -177,7 +183,7 @@ def wait_for_vscode_workbench(fixture, timeout=30):
                 if title.returncode == 0 and fixture.name in title.stdout:
                     return
         time.sleep(0.5)
-    raise RuntimeError(f"VS Code did not show the benchmark fixture {fixture.name}")
+    raise RuntimeError(f"{name} did not show the benchmark fixture {fixture.name}")
 
 
 def cgroup_measurement(editor, elapsed):
@@ -238,7 +244,7 @@ def trial(editor, settle_seconds, sample_seconds):
                 prepare_cursor_profile(editor, home, environment,
                                        home / "cursor-bootstrap.stdout.log",
                                        home / "cursor-bootstrap.stderr.log")
-            if editor["id"] == "vscode":
+            if editor["id"] in VSCODE_PROFILE_IDS:
                 prepare_vscode_profile(home)
             with stdout_path.open("w") as stdout, stderr_path.open("w") as stderr:
                 process = subprocess.Popen(command, cwd=home, env=environment,
@@ -246,15 +252,15 @@ def trial(editor, settle_seconds, sample_seconds):
                                            start_new_session=True)
             if editor["id"] == "cursor":
                 wait_for_cursor_workbench(fixture)
-            if editor["id"] == "vscode":
-                wait_for_vscode_workbench(fixture)
+            if editor["id"] in VSCODE_PROFILE_IDS:
+                wait_for_vscode_workbench(fixture, name=editor["name"])
             time.sleep(settle_seconds)
             if process.poll() is not None:
                 raise RuntimeError(f"editor exited during startup ({process.returncode})")
             if editor["id"] == "cursor":
                 wait_for_cursor_workbench(fixture, timeout=1)
-            if editor["id"] == "vscode":
-                wait_for_vscode_workbench(fixture, timeout=1)
+            if editor["id"] in VSCODE_PROFILE_IDS:
+                wait_for_vscode_workbench(fixture, timeout=1, name=editor["name"])
             measurement = cgroup_measurement(editor, sample_seconds)
             if measurement is None:
                 measurement = process_measurement(process, sample_seconds)

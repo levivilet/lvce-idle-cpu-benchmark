@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        editor: [lvce, lvce-memory-optimized, vscode, cursor, zed, geany, eclipse, idea, atom, lapce, theia, basic-electron]
+        editor: [lvce, lvce-memory-optimized, vscode, cursor, zed, rscode, geany, eclipse, idea, atom, lapce, theia, basic-electron]
     steps:
       - uses: actions/checkout@v5
       - name: Install desktop dependencies
@@ -32,7 +32,7 @@ jobs:
           sudo apt-get install -y python3 curl xz-utils xvfb xauth xdotool openbox geany \
             libgtk-3-0 libnss3 libgbm1 libxss1 libxtst6 libxkbcommon-x11-0 \
             libxkbfile1 libsecret-1-0 mesa-utils mesa-vulkan-drivers libvulkan1 \
-            libasound2t64 openjdk-21-jre
+            libasound2t64 openjdk-21-jre fonts-dejavu-core
       - name: Cache editor archive
         if: matrix.editor != 'geany'
         id: archive
