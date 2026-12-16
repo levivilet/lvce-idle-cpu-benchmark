@@ -38,8 +38,8 @@ raw JSON for each editor. An incomplete or invalid matrix is not published.
   `editor.cursorBlinking` to `solid` and waits for a visible window title
   containing the benchmark fixture. Its extension host runs on the bundled Bun
   runtime as a child process and is included in the descendant CPU time. RSCode
-  aborts at startup without one of its fallback UI fonts, so CI installs
-  `fonts-dejavu-core`.
+  links WebKitGTK 4.1 and aborts at startup without one of its fallback UI fonts,
+  so CI installs `libwebkit2gtk-4.1-0` and `fonts-dejavu-core`.
 - Startup and settling happen before the idle interval. No keyboard, mouse, or
   file workload is sent during the interval.
 - CPU time includes the editor's descendants. When a delegated cgroup is
@@ -66,7 +66,7 @@ sudo apt-get update
 sudo apt-get install -y python3 curl xz-utils xvfb xauth openbox \
   libgtk-3-0 libnss3 libgbm1 libxss1 libxtst6 libxkbcommon-x11-0 \
   mesa-utils mesa-vulkan-drivers libvulkan1 libasound2t64 openjdk-21-jre \
-  fonts-dejavu-core
+  fonts-dejavu-core libwebkit2gtk-4.1-0
 python3 scripts/install.py
 bash scripts/run.sh --editor lvce --repeats 3
 python3 -m unittest discover -s tests
