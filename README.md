@@ -24,15 +24,15 @@ raw JSON for each editor. An incomplete or invalid matrix is not published.
   build published as `lvce-memory-optimized-<version>_amd64.deb`. It runs the
   shared process inside the main process and several workers inside the
   renderer worker. Both use the same launch arguments; update them together.
-- Cursor is pinned to 3.33.38. Each trial initializes a fresh profile, seeds the
+- Cursor is pinned to 3.35.11. Each trial initializes a fresh profile, seeds the
   pinned version's welcome-state keys in its SQLite storage, then opens the
   benchmark fixture. The trial starts settling only after a visible Cursor
   window title contains the fixture name.
-- VS Code is pinned to 1.150.0. Each trial sets `editor.cursorBlinking` to
+- VS Code is pinned to 1.151.1. Each trial sets `editor.cursorBlinking` to
   `solid` in its isolated user profile before launch and waits for a visible
   window title containing the benchmark fixture before settling.
 - [RSCode](https://github.com/rokartur/rscode), a native Rust/GPUI port of VS Code,
-  is pinned to 1.151.0.1. The benchmark launches the release's native `rscode`
+  is pinned to 1.151.0.4. The benchmark launches the release's native `rscode`
   binary directly with VS Code's isolated profile, extension-directory and
   `--disable-extensions` arguments. Like VS Code, each trial sets
   `editor.cursorBlinking` to `solid` and waits for a visible window title
